@@ -159,4 +159,4 @@ If a newer Forclip version is installed, DNF may treat this RPM as a downgrade. 
 
 **Why do I need the Shell extension?** It provides background clipboard notifications and GNOME-integrated shortcuts/tray behavior that a native Wayland app cannot reliably get by itself while inactive.
 
-**Where can I get help?** After publication, use GitHub Issues for ordinary support. Never attach clipboard contents or credentials. Use the private vulnerability reporting path in `SECURITY.md` for security issues.
+**Where can I get help?** Use [GitHub Issues](https://github.com/abismalmx/Forclip/issues) for ordinary support. Never attach clipboard contents or credentials. Use the private vulnerability reporting path in `SECURITY.md` for security issues.

@@ -80,16 +80,17 @@ El informe aclara que no es una auditoría general de toda la app ni GNOME/AT-SP
 
 ## 6. Alcance de auditoría para publicación
 
-Para esta preparación, las herramientas locales analizaron archivos accesibles, no historial Git:
+El repositorio público es [abismalmx/Forclip](https://github.com/abismalmx/Forclip). Esta sección registra las verificaciones del historial publicado y los ajustes de GitHub realizadas el 2026-12-28 (America/Mexico_City):
 
-- Gitleaks 8.30.1 analizó el directorio del proyecto y el árbol publicable `github/`; no reportó hallazgos.
-- TruffleHog 3.101.0 analizó contenido accesible del sistema de archivos y el árbol publicable; reportó cero secretos verificados y cero no verificados.
-- OSV-Scanner 2.8.1 no encontró fuentes de paquetes reconocidas. No hay manifests ni lockfiles, por lo que OSV no pudo evaluar un grafo de dependencias de la aplicación.
-- La raíz publicable ya contiene un workflow CodeQL para C/C++ y JavaScript y una configuración Renovate adaptada de MySecret. No se han ejecutado: Forclip todavía no tiene un repositorio remoto de GitHub. Renovate puede revisar las GitHub Actions fijadas, pero no los paquetes del sistema Fedora que la especificación RPM declara sin versiones.
-- Este directorio no era un checkout Git. No se pudieron enumerar ni analizar cambios staged, archivos ignored según Git, refs/etiquetas/ramas o historial accesible. Tampoco había `.gitignore` en la raíz fuente para inspeccionar.
-- No existe un repositorio Forclip en la lista de repositorios accesibles de la cuenta GitHub. No se pudieron revisar Settings de Security, instalación/actividad de Renovate, alertas ni ejecuciones de workflow. La disponibilidad de alertas de secretos y algunas opciones CodeQL depende de visibilidad/plan; las notificaciones también dependen de los ajustes de seguimiento/notificaciones de GitHub.
+- Gitleaks 8.30.1 analizó el historial Git publicable (un commit) y no reportó filtraciones.
+- TruffleHog 3.101.0 analizó el historial Git publicable (un commit) y reportó cero secretos verificados y cero no verificados.
+- El análisis de secretos de GitHub y la protección contra su publicación están habilitados. Al revisar, el repositorio tenía cero alertas de secretos.
+- Las alertas de Dependabot y los reportes privados de vulnerabilidades están habilitados. Al revisar, había cero alertas de Dependabot. Esto no garantiza que GitHub represente todos los paquetes del sistema en su grafo de dependencias.
+- El workflow CodeQL terminó correctamente para C/C++ y JavaScript/TypeScript. Al revisar, el repositorio tenía cero alertas de análisis de código: [ejecución del workflow](https://github.com/abismalmx/Forclip/actions/runs/52428911112).
+- La configuración Renovate está presente y adaptada de MySecret. Al revisar, Forclip todavía no tenía una PR de incorporación o actualización de Renovate, por lo que aún no se confirma que las actualizaciones automáticas estén activas. La instalación existente de la GitHub App Renovate debe incluir este repositorio. Renovate puede actualizar GitHub Actions fijadas; no hay manifests ni lockfiles, y los requisitos del sistema Fedora de la especificación RPM quedan fuera de esta configuración.
+- OSV-Scanner 2.8.1 no encontró fuentes de paquetes reconocidas en el árbol publicable. No había manifest ni lockfile de la aplicación para evaluar un grafo de dependencias de OSV.
 
-Este resumen del alcance no significa que no haya secretos o dependencias vulnerables fuera de lo que las herramientas pudieron inspeccionar.
+Estos resultados describen las herramientas y el estado del repositorio en el momento de la revisión. Cero alertas o hallazgos no demuestra que no existan vulnerabilidades y no cubre dependencias que no estén representadas en manifests o workflows compatibles.
 
 ## 7. Reportar una vulnerabilidad
 

@@ -80,16 +80,17 @@ The report explicitly says it is not a general audit of the entire app or GNOME/
 
 ## 6. Publication audit scope
 
-For this preparation, local tools covered accessible filesystem files, not Git history:
+The public repository is [abismalmx/Forclip](https://github.com/abismalmx/Forclip). This section records checks performed on the published Git repository and GitHub settings on 2026-12-28 (America/Mexico_City):
 
-- Gitleaks 8.30.1 scanned the project directory and the publication `github/` tree; it reported no findings.
-- TruffleHog 3.101.0 scanned accessible filesystem content and the publication tree; it reported zero verified and zero unverified secret results.
-- OSV-Scanner 2.8.1 found no recognized package sources. No dependency manifests or lockfiles are present, so there was no application dependency graph for OSV to assess.
-- The publication root now contains a CodeQL workflow for C/C++ and JavaScript and a Renovate configuration adapted from MySecret. They have not run: Forclip has no remote GitHub repository yet. Renovate can track the pinned GitHub Actions, but not the Fedora system packages listed without versions in the RPM spec.
-- This directory was not a Git checkout. Staged changes, ignored files as tracked by Git, refs/tags/branches, and reachable history could not be enumerated or scanned. There was no `.gitignore` at the source root to inspect.
-- No GitHub repository exists for Forclip in the accessible account repository list. GitHub Security settings, Renovate installation/activity, alerts, and workflow runs could not be checked. Secret-scanning alert availability and some code-scanning options depend on repository visibility/plan; repository notifications also depend on GitHub watch/notification settings.
+- Gitleaks 8.30.1 scanned the publication Git history (one commit) and reported no leaks.
+- TruffleHog 3.101.0 scanned the publication Git history (one commit) and reported zero verified and zero unverified secret results.
+- GitHub secret scanning and push protection are enabled. The repository had zero secret-scanning alerts when checked.
+- Dependabot alerts and private vulnerability reporting are enabled. The repository had zero Dependabot alerts when checked. This is not a guarantee that every system package has a GitHub dependency graph entry.
+- The CodeQL workflow completed successfully for both C/C++ and JavaScript/TypeScript. The repository had zero code-scanning alerts when checked: [workflow run](https://github.com/abismalmx/Forclip/actions/runs/52428911112).
+- Renovate configuration is present and adapted from MySecret. No Renovate onboarding or update pull request had appeared for Forclip at the time of review, so automated Renovate updates are not yet confirmed active. The existing Renovate GitHub App installation must include this repository. Renovate can update pinned GitHub Actions; there are no package manifests or lockfiles, and Fedora system requirements in the RPM spec are outside this configuration's update coverage.
+- OSV-Scanner 2.8.1 found no recognized package sources in the publication tree. No application dependency manifest or lockfile was available for an OSV dependency graph assessment.
 
-This report of scan scope is not a statement that no secret or vulnerable dependency exists outside what the tools could inspect.
+These results describe the tools and repository state at the time checked. Zero alerts or scan findings do not prove the absence of vulnerabilities, and do not cover dependencies that are not represented in supported manifests or workflows.
 
 ## 7. Report a vulnerability
 

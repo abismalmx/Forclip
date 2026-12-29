@@ -159,4 +159,4 @@ Si hay una versión más nueva instalada, DNF puede considerar el RPM como una d
 
 **¿Para qué necesito la extensión de Shell?** Da avisos de cambios en segundo plano y atajos/integración GNOME que una app nativa de Wayland no obtiene de forma confiable cuando está inactiva.
 
-**¿Dónde pido ayuda?** Tras publicar el proyecto, usa GitHub Issues para soporte general. Nunca adjuntes el portapapeles ni credenciales. Para problemas de seguridad, usa el canal privado indicado en `SECURITY.es.md`.
+**¿Dónde pido ayuda?** Usa [GitHub Issues](https://github.com/abismalmx/Forclip/issues) para soporte general. Nunca adjuntes el portapapeles ni credenciales. Para problemas de seguridad, usa el canal privado indicado en `SECURITY.es.md`.
