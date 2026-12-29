@@ -7,11 +7,13 @@
 [![Version](https://img.shields.io/badge/Version-1.1.0-7353ba)](dist/forclip-1.1.0-1.fc45.x86_64.rpm)
 [![Fedora](https://img.shields.io/badge/Fedora-45-51a2da?logo=fedora&logoColor=white)](native/packaging/forclip.spec)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-51%2B-4a86cf?logo=gnome&logoColor=white)](native/shell/forclip@abismalmx.github/metadata.json)
-[![License](https://img.shields.io/badge/License-GPL--2.0--or--later-2b6cb0)](LICENSE)
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
 [![Security review](https://img.shields.io/badge/Security-Focused%20Review-7656a8?logo=shieldsdotio&logoColor=white)](SECURITY.md)
 
 **Clipboard history with privacy controls for GNOME.**  
 *Keep recent text and images for the current session, then restore what you need.*
+
+**Created by Anthony Rios Licea (abismalmx).**
 
 <strong>English</strong> | <a href="README.es.md">Español</a>
 
@@ -87,4 +89,4 @@ Use [GitHub Issues](https://github.com/abismalmx/Forclip/issues) for ordinary su
 
 ## License and attribution
 
-Project code declares GPL-2.0-or-later; see [`LICENSE`](LICENSE). The source tree does not include a separate provenance record for its icon assets. Confirm asset ownership/permission before public release.
+The current project source, including its original code, documentation, and Forclip artwork, is licensed under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use requires prior explicit written permission from Anthony Rios Licea (abismalmx); request it at [abismalmx.splurge748@8shield.net](mailto:abismalmx.splurge748@8shield.net). A request alone is not permission. Earlier copies published under GPL-2.0-or-later retain the rights granted under that license. This includes the Forclip 1.1.0 RPM currently in `dist/`, which was distributed with GPL-2.0-or-later terms. This license change applies to the current source revision and future releases distributed under these terms. PolyForm Noncommercial is a source-available noncommercial license, not an OSI-approved Open Source license. See [`COMMERCIAL-LICENSING.md`](COMMERCIAL-LICENSING.md).

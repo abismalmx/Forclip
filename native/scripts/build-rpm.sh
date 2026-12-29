@@ -8,9 +8,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SPEC="$ROOT/native/packaging/forclip.spec"
 IMAGE="${FORCLIP_BUILD_IMAGE:-registry.fedoraproject.org/fedora:45}"
 VERSION="$(awk '/^Version:/ {print $2; exit}' "$SPEC")"
+RELEASE="$(awk '/^Release:/ {sub(/%.*/, "", $2); print $2; exit}' "$SPEC")"
 NAME="$(awk '/^Name:/ {print $2; exit}' "$SPEC")"
 
-echo "[forclip-build] version=$VERSION imagen=$IMAGE"
+echo "[forclip-build] version=$VERSION-$RELEASE imagen=$IMAGE"
 
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/forclip-build.XXXXXXXX")"
 CTR="forclip-build-$$-$(date +%s)"
@@ -37,7 +38,8 @@ podman run --rm --name "$CTR" \
 
     rm -rf "/work/stage/$NAME-$VERSION"
     mkdir -p "/work/stage/$NAME-$VERSION/native"
-    cp -a /src/LICENSE /src/README.md "/work/stage/$NAME-$VERSION/"
+    cp -a /src/LICENSE /src/README.md /src/COMMERCIAL-LICENSING.md \
+      /src/COMMERCIAL-LICENSING.es.md "/work/stage/$NAME-$VERSION/"
     cp -a /src/native/README.md "/work/stage/$NAME-$VERSION/native/"
     cp -a /src/native/data /src/native/packaging /src/native/shell \
       /src/native/src /src/native/tests "/work/stage/$NAME-$VERSION/native/"
@@ -60,7 +62,7 @@ podman run --rm --name "$CTR" \
     /work/bin/test-core
   '
 
-RPM_SRC="$(find "$WORK/rpmbuild/RPMS" -type f -name "$NAME-$VERSION-1.*.rpm" | head -n1)"
+RPM_SRC="$(find "$WORK/rpmbuild/RPMS" -type f -name "$NAME-$VERSION-$RELEASE.*.rpm" | head -n1)"
 if [[ -z "$RPM_SRC" || ! -f "$RPM_SRC" ]]; then
   echo "[forclip-build] ERROR: no se generó el RPM esperado" >&2
   exit 1

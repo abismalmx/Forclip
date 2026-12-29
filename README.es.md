@@ -7,11 +7,13 @@
 [![Versión](https://img.shields.io/badge/Versi%C3%B3n-1.1.0-7353ba)](dist/forclip-1.1.0-1.fc45.x86_64.rpm)
 [![Fedora](https://img.shields.io/badge/Fedora-45-51a2da?logo=fedora&logoColor=white)](native/packaging/forclip.spec)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-51%2B-4a86cf?logo=gnome&logoColor=white)](native/shell/forclip@abismalmx.github/metadata.json)
-[![Licencia](https://img.shields.io/badge/Licencia-GPL--2.0--or--later-2b6cb0)](LICENSE)
+[![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
 [![Revisión de seguridad](https://img.shields.io/badge/Seguridad-Revisi%C3%B3n%20enfocada-7656a8?logo=shieldsdotio&logoColor=white)](SECURITY.es.md)
 
 **Historial del portapapeles con controles de privacidad para GNOME.**  
 *Conserva temporalmente texto e imágenes de la sesión y restaura lo que necesites.*
+
+**Creado por Anthony Rios Licea (abismalmx).**
 
 <a href="README.md">English</a> | <strong>Español</strong>
 
@@ -87,4 +89,4 @@ Usa [GitHub Issues](https://github.com/abismalmx/Forclip/issues) para soporte ge
 
 ## Licencia y atribución
 
-El código del proyecto declara GPL-2.0-or-later; consulta [`LICENSE`](LICENSE). El árbol fuente no incluye un registro separado de procedencia de los iconos. Confirma su autoría/permiso antes de una publicación pública.
+El código, la documentación y el arte original de Forclip en la versión actual se distribuyen bajo [PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere permiso explícito y por escrito de Anthony Rios Licea (abismalmx); solicítalo en [abismalmx.splurge748@8shield.net](mailto:abismalmx.splurge748@8shield.net). Enviar la solicitud no concede permiso. Las copias anteriores publicadas bajo GPL-2.0-or-later conservan los derechos otorgados por esa licencia. Esto incluye el RPM 1.1.0 que está en `dist/`, distribuido bajo GPL-2.0-or-later. Este cambio aplica a la versión actual del código fuente y a las versiones futuras que se distribuyan bajo estos términos. PolyForm Noncommercial permite usos no comerciales, pero es una licencia de código fuente disponible, no una licencia Open Source aprobada por OSI. Consulta [`COMMERCIAL-LICENSING.es.md`](COMMERCIAL-LICENSING.es.md).

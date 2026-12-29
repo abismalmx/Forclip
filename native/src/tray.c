@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2026 abismalmx
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-FileCopyrightText: 2026 Anthony Rios Licea (abismalmx)
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #define _GNU_SOURCE
 #include "tray.h"
 #include "secure.h"

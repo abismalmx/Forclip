@@ -4,9 +4,10 @@
 
 Name:           forclip
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Historial temporal de portapapeles con memoria segura
-License:        GPL-2.0-or-later
+License:        PolyForm-Noncommercial-1.0.0
+Packager:       Anthony Rios Licea (abismalmx) <abismalmx.splurge748@8shield.net>
 URL:            https://github.com/abismalmx/Forclip
 Source0:        %{name}-%{version}.tar.gz
 
@@ -79,6 +80,8 @@ install -d %{buildroot}%{_datadir}/doc/forclip
 install -m 0644 native/README.md %{buildroot}%{_datadir}/doc/forclip/README.md
 install -d %{buildroot}%{_datadir}/licenses/forclip
 install -m 0644 LICENSE %{buildroot}%{_datadir}/licenses/forclip/LICENSE
+install -m 0644 COMMERCIAL-LICENSING.md %{buildroot}%{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.md
+install -m 0644 COMMERCIAL-LICENSING.es.md %{buildroot}%{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.es.md
 
 %check
 ./test-core
@@ -97,8 +100,14 @@ install -m 0644 LICENSE %{buildroot}%{_datadir}/licenses/forclip/LICENSE
 %{_datadir}/icons/hicolor/scalable/apps/io.github.abismalmx.Forclip-symbolic.svg
 %doc %{_datadir}/doc/forclip/README.md
 %license %{_datadir}/licenses/forclip/LICENSE
+%license %{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.md
+%license %{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.es.md
 
 %changelog
+* Mon Dec 28 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.0-2
+- Cambia la licencia de las versiones futuras a PolyForm Noncommercial 1.0.0.
+- Añade atribución visible de autor y los avisos de licenciamiento comercial.
+
 * Mon Dec 28 2026 abismalmx - 1.1.0-1
 - Endurece la seguridad de la bandeja D-Bus: el menú y sus acciones solo
   aceptan llamadas del proceso de GNOME Shell.
@@ -136,13 +145,13 @@ install -m 0644 LICENSE %{buildroot}%{_datadir}/licenses/forclip/LICENSE
   ni opciones redundantes; icono de la barra con el logotipo original.
 * Fri Dec 25 2026 abismalmx - 2.1.0-2
 - Menú de bandeja reordenado: entrada más reciente bajo Modo privacidad,
-  acciones debajo del historial y cita «Creado por abismalmx» al final.
+  acciones debajo del historial y cita «Creado por Anthony Rios Licea (abismalmx)» al final.
 - Tema claro/oscuro automático según el esquema de color del sistema.
 * Fri Dec 25 2026 abismalmx - 2.1.0-1
 - Rediseño visual con libadwaita y logotipo de Forclip.
 - Bandeja StatusNotifierItem con icono en la barra superior y menú de control.
 - Ventana de ajustes con retención en minutos o segundos, máximo de entradas,
   modo privacidad, borrado al bloquear la sesión y créditos.
-- Cita «Creado por abismalmx» en la interfaz y en el menú de bandeja.
+- Cita «Creado por Anthony Rios Licea (abismalmx)» en la interfaz y en el menú de bandeja.
 * Fri Dec 25 2026 abismalmx - 2.0.0-1
 - Paquete RPM inicial de la aplicación nativa GTK 4.
