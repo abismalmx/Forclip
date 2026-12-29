@@ -10,8 +10,8 @@
 [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
 [![Security review](https://img.shields.io/badge/Security-Focused%20Review-7656a8?logo=shieldsdotio&logoColor=white)](SECURITY.md)
 
-**Clipboard history with privacy controls for GNOME.**  
-*Keep recent text and images for the current session, then restore what you need.*
+**Search and restore text and image copies from your current GNOME session.**<br />
+*Pause capture with Privacy mode; enable the Shell extension for background capture and one-time text completion.*
 
 **Created by Anthony Rios Licea (abismalmx).**
 
@@ -31,18 +31,26 @@
 
 ## What Forclip does
 
-Forclip keeps clipboard history in the current session so you can find and restore an earlier copy. It can retain text and images, apply age and count limits, and pause history capture in Privacy mode. The history is temporary: it is not loaded again after Forclip quits.
+Forclip is a session-only clipboard history for GNOME. It keeps copied text and images in memory so you can search earlier entries, inspect previews, and restore a copy when you need it. Set how long entries remain and how many to keep. Quitting Forclip clears its history; only the optional “open at login” preference is saved.
 
-The native GTK 4/libadwaita application works with its window active. The packaged GNOME Shell extension adds background capture on Wayland, tray integration, background restore/clear, and one-use text completion through AT-SPI. Enable **Forclip — Clipboard Privacy** in GNOME Extensions when it has not activated automatically.
+The project has two parts with different jobs:
 
-## Capabilities
+| Part | What it does |
+| --- | --- |
+| Native GTK 4/libadwaita app | Shows and searches history, previews entries, restores or removes copies, and provides settings. It can capture while its window is active. |
+| GNOME Shell extension | Adds live background capture on Wayland, the tray menu, background restore/clear, and one-time text completion through AT-SPI. It is included in the RPM and can be enabled in GNOME Extensions. |
 
-- Search and restore recent clipboard entries with text previews or image thumbnails.
-- Set history retention and a maximum entry count.
-- Pause history capture and clear clipboard copies after a configurable privacy interval.
-- Clear history on supported GNOME screen-lock or session-end events.
-- Use **Ctrl+Alt+C** and **Ctrl+Alt+V** for a one-time accessible text copy/insertion when the Shell extension is active.
-- Keep Forclip in the tray after closing its window.
+On Wayland, a native app does not receive every clipboard change while inactive. With the extension disabled, bring Forclip forward or use **Capture now** to capture. With it enabled, the extension can keep the history current while the app is in the tray.
+
+## History and privacy controls
+
+- **History retention:** 5 minutes by default; configurable from 1–1440 minutes or 1–86,400 seconds.
+- **Maximum entries:** 50 by default, configurable from 1 to 500; a separate 64 MiB logical history limit also applies.
+- **Privacy mode:** clears Forclip's current history and pauses history capture. Its 5-second default timeout (1–60 seconds) controls when the current system clipboard copy is cleared. This does not stop another app from reading the clipboard before the timeout.
+- **Clear on lock or session end:** enabled by default when Forclip receives a supported GNOME session signal.
+- **One-time text completion:** with the extension active, **Ctrl+Alt+C** captures selected accessible text and **Ctrl+Alt+V** inserts it into another accessible text field. The separate buffer holds up to 64 KiB and expires after 5 seconds by default (1–60 seconds). It remains available during Privacy mode until used or expired.
+
+Forclip is not a password manager and does not scan text to guess whether it is sensitive. It honors a password-manager MIME marker only when the source application publishes it. Read the [user guide](USER_GUIDE.md) for complete steps and troubleshooting, and [SECURITY.md](SECURITY.md) for the privacy model and its limits.
 
 ## Requirements
 

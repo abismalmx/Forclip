@@ -10,8 +10,8 @@
 [![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
 [![Revisión de seguridad](https://img.shields.io/badge/Seguridad-Revisi%C3%B3n%20enfocada-7656a8?logo=shieldsdotio&logoColor=white)](SECURITY.es.md)
 
-**Historial del portapapeles con controles de privacidad para GNOME.**  
-*Conserva temporalmente texto e imágenes de la sesión y restaura lo que necesites.*
+**Busca y restaura copias de texto e imágenes de tu sesión actual de GNOME.**<br />
+*Pausa la captura con el modo privacidad y activa la extensión de Shell para captura en segundo plano y autocompletado de un solo uso.*
 
 **Creado por Anthony Rios Licea (abismalmx).**
 
@@ -31,18 +31,26 @@
 
 ## Qué hace Forclip
 
-Forclip mantiene un historial temporal del portapapeles durante la sesión para encontrar y restaurar una copia anterior. Puede conservar texto e imágenes, aplicar límites de antigüedad y cantidad, y pausar la captura con el modo privacidad. El historial no se recupera después de cerrar Forclip.
+Forclip es un historial del portapapeles de GNOME que dura solo durante la sesión. Conserva texto e imágenes en memoria para buscar copias anteriores, ver una vista previa y restaurar lo que necesites. Puedes elegir cuánto tiempo conservar las entradas y cuántas guardar. Al salir de Forclip se borra su historial; solo se guarda la preferencia opcional de abrir al iniciar sesión.
 
-La aplicación nativa GTK 4/libadwaita funciona con su ventana activa. La extensión de GNOME Shell incluida en el paquete agrega captura en segundo plano en Wayland, integración de bandeja, restauración/borrado en segundo plano y autocompletado de texto de un solo uso mediante AT-SPI. Si no se activó automáticamente, activa **Forclip — Privacidad del portapapeles** en Extensiones de GNOME.
+El proyecto tiene dos partes con funciones distintas:
 
-## Funciones
+| Parte | Función |
+| --- | --- |
+| Aplicación nativa GTK 4/libadwaita | Muestra y busca el historial, previsualiza entradas, restaura o quita copias y ofrece ajustes. Puede capturar mientras su ventana está activa. |
+| Extensión de GNOME Shell | Agrega captura en vivo en segundo plano en Wayland, menú de bandeja, restauración/borrado en segundo plano y autocompletado de texto de un solo uso mediante AT-SPI. Viene en el RPM y se puede activar en Extensiones de GNOME. |
 
-- Buscar y restaurar entradas recientes con vista previa de texto o miniaturas.
-- Configurar retención del historial y cantidad máxima de entradas.
-- Pausar la captura y vaciar las copias del portapapeles tras un plazo configurable.
-- Borrar el historial al recibir señales compatibles de bloqueo de pantalla o fin de sesión GNOME.
-- Usar **Ctrl+Alt+C** y **Ctrl+Alt+V** para copiar/insertar texto accesible de un solo uso si la extensión está activa.
-- Mantener Forclip en la bandeja al cerrar la ventana.
+En Wayland, una app nativa inactiva no recibe todos los avisos de cambios del portapapeles. Si la extensión está desactivada, trae Forclip al frente o pulsa **Capturar ahora**. Si está activa, la extensión puede mantener el historial al día mientras la app permanece en la bandeja.
+
+## Historial y controles de privacidad
+
+- **Retención del historial:** 5 minutos por defecto; configurable de 1 a 1440 minutos o de 1 a 86.400 segundos.
+- **Máximo de entradas:** 50 por defecto, configurable de 1 a 500; también se aplica un límite lógico independiente de 64 MiB.
+- **Modo privacidad:** borra el historial actual de Forclip y pausa la captura. Su plazo predeterminado de 5 segundos (de 1 a 60 segundos) controla cuándo se vacía la copia actual del portapapeles del sistema. No impide que otra app la lea antes de que venza el plazo.
+- **Borrar al bloquear o cerrar sesión:** activado por defecto cuando Forclip recibe una señal compatible de la sesión GNOME.
+- **Autocompletado de texto de un solo uso:** con la extensión activa, **Ctrl+Alt+C** captura texto seleccionado accesible y **Ctrl+Alt+V** lo inserta en otro campo de texto accesible. El búfer independiente admite hasta 64 KiB y vence en 5 segundos por defecto (de 1 a 60 segundos). Sigue disponible durante el modo privacidad hasta que se use o venza.
+
+Forclip no es un gestor de contraseñas y no analiza el texto para adivinar si es sensible. Respeta una marca MIME de gestor de contraseñas solo cuando la publica la aplicación de origen. Consulta la [guía de usuario](USER_GUIDE.es.md) para ver los pasos completos y resolver problemas, y [`SECURITY.es.md`](SECURITY.es.md) para conocer el modelo de privacidad y sus límites.
 
 ## Requisitos
 
