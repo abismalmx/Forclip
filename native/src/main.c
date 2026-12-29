@@ -15,29 +15,30 @@
 #include "autocomplete.h"
 #include "history.h"
 #include "secure.h"
+#include "settings.h"
 #include "tray.h"
 #include "util.h"
 
 #define APP_ID "io.github.abismalmx.Forclip"
-#define APP_VERSION "1.1.0"
+#define APP_VERSION "1.1.1"
 
 #define MAX_TEXT_BYTES (1024u * 1024u)
 #define MAX_IMAGE_BYTES (4u * 1024u * 1024u)
 #define MAX_HISTORY_BYTES (64ull * 1024ull * 1024ull)
 #define MAX_IMAGE_PIXELS (16u * 1024u * 1024u)
 #define MAX_IMAGE_DIMENSION 32768u
-#define DEFAULT_RETENTION_VALUE 5u
-#define DEFAULT_RETENTION_UNIT FORCLIP_RETENTION_MINUTES
-#define DEFAULT_MAX_ITEMS 50u
-#define MAX_ITEMS 500u
+#define DEFAULT_RETENTION_VALUE FORCLIP_SETTINGS_DEFAULT_RETENTION_VALUE
+#define DEFAULT_RETENTION_UNIT FORCLIP_SETTINGS_DEFAULT_RETENTION_UNIT
+#define DEFAULT_MAX_ITEMS FORCLIP_SETTINGS_DEFAULT_MAX_ITEMS
+#define MAX_ITEMS FORCLIP_SETTINGS_MAX_ITEMS
 #define THUMBNAIL_SIZE 64
 #define PREVIEW_MAX_CHARS 120
 #define TRAY_PREVIEW_MAX 8
 #define READ_CHUNK 16384u
-#define DEFAULT_PRIVACY_SECONDS 5u
-#define DEFAULT_AUTOCOMPLETE_SECONDS 5u
-#define MIN_PRIVACY_SECONDS 1u
-#define MAX_PRIVACY_SECONDS 60u
+#define DEFAULT_PRIVACY_SECONDS FORCLIP_SETTINGS_DEFAULT_PRIVACY_SECONDS
+#define DEFAULT_AUTOCOMPLETE_SECONDS FORCLIP_SETTINGS_DEFAULT_AUTOCOMPLETE_SECONDS
+#define MIN_PRIVACY_SECONDS FORCLIP_SETTINGS_MIN_SECONDS
+#define MAX_PRIVACY_SECONDS FORCLIP_SETTINGS_MAX_SECONDS
 #define PRIVACY_BUS APP_ID ".Privacy"
 #define PRIVACY_PATH "/io/github/abismalmx/Forclip/Privacy"
 #define CLIPBOARD_PATH "/io/github/abismalmx/Forclip/Clipboard"
@@ -1025,6 +1026,27 @@ static void show_settings_error(ForclipApp *app, const char *title,
     adw_dialog_present(dialog, parent);
 }
 
+static void save_settings(ForclipApp *app)
+{
+    if (app == NULL || app->shutting_down)
+        return;
+    ForclipSettings settings = {
+        .retention_value = app->retention_value,
+        .retention_unit = app->retention_unit,
+        .max_items = app->max_items,
+        .privacy_seconds = app->privacy_seconds,
+        .autocomplete_seconds = app->autocomplete_seconds,
+        .clear_on_lock = app->clear_on_lock,
+        .privacy_mode = app->privacy_mode,
+    };
+    g_autofree char *path = forclip_settings_path();
+    g_autoptr(GError) error = NULL;
+    if (!forclip_settings_save(&settings, path, &error))
+        show_settings_error(app, "No se pudieron guardar los ajustes",
+                            error != NULL ? error->message
+                                          : "Error desconocido.");
+}
+
 static void on_privacy_helper_appeared(GDBusConnection *connection,
                                        const char *name, const char *owner,
                                        gpointer user_data)
@@ -1074,6 +1096,7 @@ static void apply_privacy(ForclipApp *app, gboolean enabled)
     }
 
     app->privacy_mode = enabled;
+    save_settings(app);
     if (enabled) {
         cancel_capture(app);
         history_clear(app->history);
@@ -1827,6 +1850,7 @@ static void on_settings_lock_changed(GObject *object, GParamSpec *pspec,
     if (app->syncing || app->shutting_down)
         return;
     app->clear_on_lock = adw_switch_row_get_active(ADW_SWITCH_ROW(object));
+    save_settings(app);
     set_status(app, app->clear_on_lock
         ? "Borrado automático al bloquear: activado."
         : "Borrado automático al bloquear: desactivado.");
@@ -1855,6 +1879,7 @@ static void on_privacy_seconds_changed(GObject *object, GParamSpec *pspec,
     }
 
     app->privacy_seconds = seconds;
+    save_settings(app);
     if (app->privacy_clear_id != 0)
         schedule_privacy_clear(app, app->private_copy_at);
     sync_controls(app);
@@ -1868,9 +1893,13 @@ static void on_autocomplete_seconds_changed(GObject *object, GParamSpec *pspec,
     if (app->shutting_down)
         return;
 
-    app->autocomplete_seconds = CLAMP(
+    guint seconds = CLAMP(
         (guint)(adw_spin_row_get_value(ADW_SPIN_ROW(object)) + 0.5),
         MIN_PRIVACY_SECONDS, MAX_PRIVACY_SECONDS);
+    if (seconds == app->autocomplete_seconds)
+        return;
+    app->autocomplete_seconds = seconds;
+    save_settings(app);
     if (app->autocomplete_copy != NULL)
         schedule_autocomplete_expiry(app);
 }
@@ -1894,10 +1923,11 @@ static void on_retention_value_changed(GObject *object, GParamSpec *pspec,
     if (value == app->retention_value)
         return;
     app->retention_value = value;
+    save_settings(app);
     apply_limits(app);
     char *ret = forclip_format_retention(app->retention_value,
                                          app->retention_unit);
-    char *message = g_strdup_printf("Retención: %s (solo esta sesión).",
+    char *message = g_strdup_printf("Retención: %s (guardada).",
                                     ret != NULL ? ret : "");
     g_free(ret);
     set_status(app, message);
@@ -1920,8 +1950,9 @@ static void on_max_items_changed(GObject *object, GParamSpec *pspec,
     if (value == app->max_items)
         return;
     app->max_items = value;
+    save_settings(app);
     apply_limits(app);
-    char *message = g_strdup_printf("Máximo de entradas: %u (solo esta sesión).",
+    char *message = g_strdup_printf("Máximo de entradas: %u (guardado).",
                                     app->max_items);
     set_status(app, message);
     g_free(message);
@@ -1959,10 +1990,11 @@ static void on_unit_selected(GObject *object, GParamSpec *pspec,
 
     app->retention_unit = new_unit;
     app->retention_value = new_value;
+    save_settings(app);
     apply_limits(app);
     char *ret = forclip_format_retention(app->retention_value,
                                          app->retention_unit);
-    char *message = g_strdup_printf("Unidad de retención: %s (solo esta sesión).",
+    char *message = g_strdup_printf("Unidad de retención: %s (guardada).",
                                     ret != NULL ? ret : "");
     g_free(ret);
     set_status(app, message);
@@ -2073,7 +2105,7 @@ static void open_settings_window(ForclipApp *app)
     adw_preferences_page_set_icon_name(ADW_PREFERENCES_PAGE(page),
                                        "preferences-system-symbolic");
     adw_preferences_page_set_description(ADW_PREFERENCES_PAGE(page),
-        "Los plazos de borrado se aplican a esta sesión.");
+        "Los ajustes se guardan para tu usuario y se restauran al reiniciar.");
 
     /* Historial en memoria */
     GtkWidget *group_history = adw_preferences_group_new();
@@ -2241,7 +2273,7 @@ static void open_settings_window(ForclipApp *app)
     adw_preferences_group_set_title(ADW_PREFERENCES_GROUP(group_security),
                                     "Seguridad y privacidad");
     adw_preferences_group_set_description(ADW_PREFERENCES_GROUP(group_security),
-        "Sin red, sin telemetría y sin archivos ni registros. El contenido vive en memoria bloqueada (mlock), se excluye de volcados y se sobrescribe con ceros al liberarse. Las imágenes se procesan con glycin y bubblewrap. Los ajustes nunca se guardan en disco.");
+        "Sin red, sin telemetría y sin registros. El contenido vive en memoria bloqueada (mlock), se excluye de volcados y se sobrescribe con ceros al liberarse. Las imágenes se procesan con glycin y bubblewrap. Solo los ajustes se guardan en ~/.config/forclip/settings.ini; el historial nunca se guarda en disco.");
     adw_preferences_page_add(ADW_PREFERENCES_PAGE(page),
                              ADW_PREFERENCES_GROUP(group_security));
 
@@ -3155,13 +3187,19 @@ int main(int argc, char **argv)
 
     secure_runtime_init();
 
+    ForclipSettings saved;
+    forclip_settings_defaults(&saved);
+    g_autofree char *settings_path = forclip_settings_path();
+    forclip_settings_load(&saved, settings_path);
+
     ForclipApp *app = g_new0(ForclipApp, 1);
-    app->retention_value = DEFAULT_RETENTION_VALUE;
-    app->privacy_seconds = DEFAULT_PRIVACY_SECONDS;
-    app->autocomplete_seconds = DEFAULT_AUTOCOMPLETE_SECONDS;
-    app->retention_unit = DEFAULT_RETENTION_UNIT;
-    app->max_items = DEFAULT_MAX_ITEMS;
-    app->clear_on_lock = TRUE;
+    app->retention_value = saved.retention_value;
+    app->privacy_seconds = saved.privacy_seconds;
+    app->autocomplete_seconds = saved.autocomplete_seconds;
+    app->retention_unit = saved.retention_unit;
+    app->max_items = saved.max_items;
+    app->clear_on_lock = saved.clear_on_lock;
+    app->privacy_mode = saved.privacy_mode;
     app->tray_icons = g_hash_table_new_full(
         g_direct_hash, g_direct_equal, NULL, (GDestroyNotify)g_bytes_unref);
     app->history = history_new(

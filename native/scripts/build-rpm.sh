@@ -53,12 +53,14 @@ podman run --rm --name "$CTR" \
     LDFLAGS="-pie -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,--as-needed"
     gcc $CFLAGS -I/src/native/src -o /work/bin/forclip \
       /src/native/src/main.c /src/native/src/secure.c /src/native/src/util.c \
-      /src/native/src/history.c /src/native/src/tray.c /src/native/src/autocomplete.c \
+      /src/native/src/history.c /src/native/src/settings.c /src/native/src/tray.c \
+      /src/native/src/autocomplete.c \
       $(pkg-config --cflags --libs gtk4 libadwaita-1 gdk-pixbuf-2.0 glib-2.0 gio-unix-2.0 atspi-2) \
       $LDFLAGS
     gcc $CFLAGS -I/src/native/src -o /work/bin/test-core \
       /src/native/tests/test-core.c /src/native/src/secure.c /src/native/src/util.c \
-      /src/native/src/history.c $(pkg-config --cflags --libs glib-2.0) $LDFLAGS
+      /src/native/src/history.c /src/native/src/settings.c \
+      $(pkg-config --cflags --libs glib-2.0) $LDFLAGS
     /work/bin/test-core
   '
 
@@ -79,7 +81,10 @@ chmod 0755 "$ROOT/native/build/forclip" "$ROOT/native/build/test-core"
 (
   cd "$ROOT/dist"
   shopt -s nullglob
-  files=(forclip-*.rpm RPM-GPG-KEY-forclip)
+  files=(forclip-*.rpm)
+  if [[ -f RPM-GPG-KEY-forclip ]]; then
+    files+=(RPM-GPG-KEY-forclip)
+  fi
   sha256sum "${files[@]}" > SHA256SUMS
   sha256sum -c SHA256SUMS
 )

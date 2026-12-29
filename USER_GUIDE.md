@@ -96,10 +96,10 @@ The tray menu shows Privacy mode, up to eight recent entries, **Clear history**,
 | Privacy mode | Off by default | Clears history, pauses capture, and clears the current clipboard copy when its privacy timeout expires. |
 | Privacy timeout | 1–60 seconds; 5 seconds by default | How long each clipboard copy may remain while privacy mode is active. Changing it recalculates the current copy's expiry from its original copy time. |
 | Clear on lock or session end | On by default | Clears history/clipboard when the app receives the supported GNOME session lock or end-session signal. |
-| Open Forclip at login | Off unless enabled | Creates/removes a per-user XDG autostart entry. This is the persistent preference. |
+| Open Forclip at login | Off unless enabled | Creates/removes a per-user XDG autostart entry. |
 | Completion timeout | 1–60 seconds; 5 seconds by default | Lifetime of the one-use text completion buffer, independently of Privacy mode. |
 
-History and privacy settings are session-only; they reset on a fresh app launch. The autostart setting is stored for the current user in the XDG config directory.
+Forclip saves these settings per user in `~/.config/forclip/settings.ini` (mode 0600) and restores them when the app restarts or the computer boots. Clipboard history content is never written to disk; only preferences are persisted.
 
 ## 7. One-time text completion
 
@@ -139,9 +139,9 @@ It may exceed the per-item or memory-lock limits, use an unsupported image encod
 
 Confirm the extension is active, the target app exposes accessible editable text, the text is within 64 KiB, and the shortcut is not assigned elsewhere. The one-use copy may have expired or already been consumed.
 
-### Settings reset after restart
+### Settings are not restored after restart
 
-That is expected for history, retention, entry count, privacy, and timeout controls in this version. Only the per-user autostart preference is persisted.
+Check that your user can write to `~/.config/forclip/settings.ini` and that `XDG_CONFIG_HOME` points to the expected directory. The file stores only preferences, never clipboard content.
 
 ### DNF refuses to install the package
 
@@ -149,7 +149,7 @@ If a newer Forclip version is installed, DNF may treat this RPM as a downgrade. 
 
 ## 10. Frequently asked questions
 
-**Does Forclip save clipboard history to disk?** No. The native app keeps its history in session memory. The only persistent app preference is whether Forclip opens at login.
+**Does Forclip save clipboard history to disk?** No. The native app keeps its history in session memory. Only user preferences (settings and whether Forclip opens at login) are persisted in the XDG config directory.
 
 **Does Privacy mode stop every application from reading the clipboard?** No. It pauses Forclip's history capture and empties the current clipboard after the selected interval. Another application may read clipboard contents before the clear happens, and desktop components may retain copies.
 

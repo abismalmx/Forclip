@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Anthony Rios Licea (abismalmx)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #include <glib.h>
+#include <glib/gstdio.h>
 #include <string.h>
 
 #include "history.h"
 #include "secure.h"
+#include "settings.h"
 #include "util.h"
 
 static int failures = 0;
@@ -234,6 +236,77 @@ static void test_retention(void)
     g_free(fmt);
 }
 
+static void test_settings(void)
+{
+    ForclipSettings settings;
+    forclip_settings_defaults(&settings);
+    CHECK(settings.retention_value == 5);
+    CHECK(settings.retention_unit == FORCLIP_RETENTION_MINUTES);
+    CHECK(settings.max_items == 50);
+    CHECK(settings.privacy_seconds == 5);
+    CHECK(settings.autocomplete_seconds == 5);
+    CHECK(settings.clear_on_lock == TRUE);
+    CHECK(settings.privacy_mode == FALSE);
+
+    GError *error = NULL;
+    g_autofree char *tmp = g_dir_make_tmp("forclip-test-XXXXXX", &error);
+    CHECK(tmp != NULL);
+    if (tmp == NULL) {
+        g_clear_error(&error);
+        return;
+    }
+    g_autofree char *config_dir = g_build_filename(tmp, "forclip", NULL);
+    g_autofree char *path = g_build_filename(config_dir, "settings.ini", NULL);
+
+    CHECK(!forclip_settings_load(&settings, path));
+
+    settings.retention_value = 37;
+    settings.retention_unit = FORCLIP_RETENTION_SECONDS;
+    settings.max_items = 123;
+    settings.privacy_seconds = 17;
+    settings.autocomplete_seconds = 42;
+    settings.clear_on_lock = FALSE;
+    settings.privacy_mode = TRUE;
+    CHECK(forclip_settings_save(&settings, path, &error));
+    CHECK(error == NULL);
+
+    ForclipSettings loaded;
+    forclip_settings_defaults(&loaded);
+    CHECK(forclip_settings_load(&loaded, path));
+    CHECK(loaded.retention_value == 37);
+    CHECK(loaded.retention_unit == FORCLIP_RETENTION_SECONDS);
+    CHECK(loaded.max_items == 123);
+    CHECK(loaded.privacy_seconds == 17);
+    CHECK(loaded.autocomplete_seconds == 42);
+    CHECK(loaded.clear_on_lock == FALSE);
+    CHECK(loaded.privacy_mode == TRUE);
+
+    const char *bad =
+        "[Forclip]\n"
+        "retention-value=99999\n"
+        "retention-unit=seconds\n"
+        "max-items=9999\n"
+        "privacy-seconds=0\n"
+        "autocomplete-seconds=999\n"
+        "clear-on-lock=maybe\n"
+        "privacy-mode=true\n";
+    CHECK(g_file_set_contents(path, bad, -1, &error));
+    CHECK(error == NULL);
+    forclip_settings_defaults(&loaded);
+    CHECK(forclip_settings_load(&loaded, path));
+    CHECK(loaded.retention_value == 86400);
+    CHECK(loaded.retention_unit == FORCLIP_RETENTION_SECONDS);
+    CHECK(loaded.max_items == 500);
+    CHECK(loaded.privacy_seconds == 1);
+    CHECK(loaded.autocomplete_seconds == 60);
+    CHECK(loaded.clear_on_lock == TRUE);
+    CHECK(loaded.privacy_mode == TRUE);
+
+    g_remove(path);
+    g_rmdir(config_dir);
+    g_rmdir(tmp);
+}
+
 int main(void)
 {
     test_secure_wipe();
@@ -241,6 +314,7 @@ int main(void)
     test_image_dimensions();
     test_history();
     test_retention();
+    test_settings();
     if (failures == 0) {
         g_print("ok - %d comprobaciones nativas pasaron\n", checks);
         return 0;

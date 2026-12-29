@@ -3,8 +3,8 @@
 %global common_ldflags -pie -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,--as-needed
 
 Name:           forclip
-Version:        1.1.0
-Release:        2%{?dist}
+Version:        1.1.1
+Release:        1%{?dist}
 Summary:        Historial temporal de portapapeles con memoria segura
 License:        PolyForm-Noncommercial-1.0.0
 Packager:       Anthony Rios Licea (abismalmx) <abismalmx.splurge748@8shield.net>
@@ -46,12 +46,12 @@ liberarse. No usa red, telemetría ni almacenamiento persistente del contenido.
 %build
 %{__cc} %{common_cflags} -Inative/src -o forclip \
   native/src/main.c native/src/secure.c native/src/util.c native/src/history.c \
-  native/src/tray.c native/src/autocomplete.c \
+  native/src/settings.c native/src/tray.c native/src/autocomplete.c \
   $(pkg-config --cflags --libs gtk4 libadwaita-1 gdk-pixbuf-2.0 glib-2.0 gio-unix-2.0 atspi-2) \
   %{common_ldflags}
 %{__cc} %{common_cflags} -Inative/src -o test-core \
   native/tests/test-core.c native/src/secure.c native/src/util.c \
-  native/src/history.c \
+  native/src/history.c native/src/settings.c \
   $(pkg-config --cflags --libs glib-2.0) %{common_ldflags}
 
 %install
@@ -104,6 +104,10 @@ install -m 0644 COMMERCIAL-LICENSING.es.md %{buildroot}%{_datadir}/licenses/forc
 %license %{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.es.md
 
 %changelog
+* Tue Dec 29 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.1-1
+- Guarda los ajustes del usuario en ~/.config/forclip/settings.ini y los
+  restaura al reiniciar o encender el equipo; el historial sigue solo en memoria.
+
 * Mon Dec 28 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.0-2
 - Cambia la licencia de las versiones futuras a PolyForm Noncommercial 1.0.0.
 - Añade atribución visible de autor y los avisos de licenciamiento comercial.

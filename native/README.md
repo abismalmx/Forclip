@@ -1,22 +1,22 @@
-# Forclip 1.1.0 — aplicación nativa GTK 4 con libadwaita
+# Forclip 1.1.1 — aplicación nativa GTK 4 con libadwaita
 
 **Creada por Anthony Rios Licea (abismalmx).** Aplicación nativa para Fedora Workstation 45 (GNOME 51 / Wayland) que mantiene un historial temporal en memoria de texto e imágenes del portapapeles, con búsqueda de borrado seguro en sus propios búferes, bandeja StatusNotifierItem, ventana de ajustes y empaquetado como RPM firmado.
 
 ## Instalación
 
-El RPM 1.1.0 se distribuye sin firma. Desde el directorio `dist/`:
+El RPM 1.1.1 se distribuye sin firma. Desde el directorio `dist/`:
 
 ```bash
 sha256sum -c SHA256SUMS
-sudo dnf install ./forclip-1.1.0-1.fc45.x86_64.rpm
+sudo dnf install ./forclip-1.1.1-1.fc45.x86_64.rpm
 ```
 
-Si tienes instalada una versión superior (2.1.0-3), RPM considera 1.1.0 como una versión anterior; usa `sudo dnf install --allow-downgrade ./forclip-1.1.0-1.fc45.x86_64.rpm` o desinstala antes con `sudo dnf remove forclip`. Después de instalar, cierra sesión y vuelve a entrar para que GNOME Shell cargue la extensión corregida, ya que GNOME 51 no recarga el código de una extensión ya cargada.
+Si tienes instalada una versión superior (2.1.0-3), RPM considera 1.1.1 como una versión anterior; usa `sudo dnf install --allow-downgrade ./forclip-1.1.1-1.fc45.x86_64.rpm` o desinstala antes con `sudo dnf remove forclip`. Después de instalar, cierra sesión y vuelve a entrar para que GNOME Shell cargue la extensión corregida, ya que GNOME 51 no recarga el código de una extensión ya cargada.
 
 También se pueden verificar los resúmenes del RPM antes de instalar:
 
 ```bash
-rpm --checksig --nosignature forclip-1.1.0-1.fc45.x86_64.rpm
+rpm --checksig --nosignature forclip-1.1.1-1.fc45.x86_64.rpm
 ```
 
 Dependencias de ejecución: `gtk4`, `libadwaita`, `gdk-pixbuf2`, `glib2`, `at-spi2-core`, `glycin-loaders`, `bubblewrap`, `gnome-shell` (51 o posterior), `gnome-shell-extension-appindicator` y bibliotecas base del sistema. La extensión de GNOME Shell «AppIndicator and KStatusNotifierItem Support» es una dependencia obligatoria que `dnf` instala automáticamente; si no queda habilitada, actívala o cierra sesión y vuelve a entrar. El paquete no incluye scriptlets RPM ni privilegios elevados.
@@ -36,7 +36,8 @@ Dependencias de ejecución: `gtk4`, `libadwaita`, `gdk-pixbuf2`, `glib2`, `at-sp
   - **Entradas máximas** de 1 a 500; 50 por defecto.
   - **Modo privacidad** y **Borrar al bloquear o cerrar sesión** (activado por defecto, usa las señales D-Bus de bloqueo de pantalla y cierre de sesión de GNOME).
   - **Borrar historial ahora** y **Salir de Forclip**.
-  - **Inicio automático → Abrir Forclip al iniciar sesión** abre la ventana principal al entrar al escritorio. Guarda la preferencia por usuario en el directorio XDG de inicio automático. Los demás ajustes se aplican solo a la sesión actual.
+  - **Inicio automático → Abrir Forclip al iniciar sesión** abre la ventana principal al entrar al escritorio. Guarda la preferencia por usuario en el directorio XDG de inicio automático.
+  - El resto de ajustes (retención, unidad, entradas máximas, modo privacidad, plazos y borrado al bloquear) se guardan por usuario en `~/.config/forclip/settings.ini` y se restauran al reiniciar la aplicación o encender el equipo. El contenido del historial nunca se guarda en disco.
 
 En GNOME Wayland, el RPM instala **Forclip — Privacidad del portapapeles** con el UUID `forclip@abismalmx.github` (sustituye al anterior `forclip-privacy@abismalmx.local`). Forclip intenta activarla automáticamente al iniciar; también puedes activarla en Extensiones de GNOME o con `gnome-extensions enable forclip@abismalmx.github`. Si todavía no aparece, cierra sesión y vuelve a entrar. La extensión lee el portapapeles cuando cambia su propietario para enviarlo a Forclip por D-Bus (solo si Forclip está en ejecución), reemplaza el propietario del portapapeles al vaciarlo o vencer el plazo del modo privacidad y permite restaurar entradas en segundo plano. Respeta la marca sensible `x-kde-passwordmanagerhint` y no escribe en disco.
 
@@ -52,7 +53,7 @@ Con la extensión activa, Forclip recibe en tiempo real el contenido externo del
 
 - El contenido del historial vive en búferes anónimos propios creados con `mmap`, bloqueados con `mlock`, excluidos de volcados con `MADV_DONTDUMP`, borrados en bifurcaciones con `MADV_WIPEONFORK` y sobrescritos con ceros volátiles antes de liberarlos.
 - Al iniciar se fijan `RLIMIT_CORE=0`, `PR_SET_DUMPABLE=0`, `PR_SET_NO_NEW_PRIVS` y `umask(077)`.
-- No hay código de red, telemetría, registro a disco, shell, carga dinámica de código, `setuid` ni capacidades. Solo se guarda en disco la preferencia de inicio automático. La decodificación de imágenes usa GdkPixbuf con el cargador aislado glycin, que inicia un proceso auxiliar fijo y confinado con bubblewrap; no se ejecutan comandos del usuario.
+- No hay código de red, telemetría, registro a disco, shell, carga dinámica de código, `setuid` ni capacidades. Solo se guardan en disco las preferencias del usuario (`~/.config/forclip/settings.ini` con modo 0600 y la entrada de inicio automático); el contenido del portapapeles nunca se guarda en disco. La decodificación de imágenes usa GdkPixbuf con el cargador aislado glycin, que inicia un proceso auxiliar fijo y confinado con bubblewrap; no se ejecutan comandos del usuario.
 - Límites: texto 1 MiB, imagen 4 MiB, 16 megapíxeles de imagen, 32768 píxeles por lado, historial lógico 64 MiB. El límite real de memoria bloqueada depende de `RLIMIT_MEMLOCK` del sistema (habitualmente 8 MiB); si no hay cuota, se descartan entradas antiguas o se rechaza la captura con un aviso.
 - El texto se valida como UTF-8 estricto y se rechaza si contiene NUL. Las imágenes se validan leyendo sus dimensiones PNG/JPEG antes de decodificarlas y se convierten directamente a miniatura limitada con GdkPixbuf/glycin.
 - Si el portapapeles anuncia la marca MIME `x-kde-passwordManagerHint`, Forclip no lee ni guarda el contenido. La detección depende de que la aplicación emisora marque el contenido; no se hacen heurísticas sobre el texto.
@@ -68,7 +69,7 @@ sudo dnf install gcc gtk4-devel libadwaita-devel gdk-pixbuf2-devel glib2-devel a
   pkgconf-pkg-config rpm-build rpm-sign gnupg2
 ```
 
-La especificación está en `packaging/forclip.spec`. El paquete se compila con `rpmbuild` y se firma con `rpmsign`; el binario se enlaza con PIE, RELRO, BIND_NOW y pila no ejecutable. Las pruebas unitarias de memoria segura, UTF-8, historial y retención están en `tests/test-core.c` (4180 comprobaciones) y se ejecutan durante `%check`.
+La especificación está en `packaging/forclip.spec`. El paquete se compila con `rpmbuild` y se firma con `rpmsign`; el binario se enlaza con PIE, RELRO, BIND_NOW y pila no ejecutable. Las pruebas unitarias de memoria segura, UTF-8, historial, retención y ajustes están en `tests/test-core.c` (4209 comprobaciones) y se ejecutan durante `%check`.
 
 ## Licencia
 

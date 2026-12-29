@@ -96,10 +96,10 @@ El menú muestra modo privacidad, hasta ocho entradas recientes, **Borrar histor
 | Modo privacidad | Desactivado por defecto | Borra el historial, pausa la captura y vacía el portapapeles actual al vencer el plazo. |
 | Plazo de privacidad | 1–60 segundos; 5 segundos por defecto | Tiempo que puede permanecer cada copia mientras privacidad está activa. Si cambia, la caducidad se recalcula desde la hora original de copia. |
 | Borrar al bloquear o cerrar sesión | Activado por defecto | Limpia historial/portapapeles cuando la app recibe la señal compatible de bloqueo de sesión o cierre de GNOME. |
-| Abrir Forclip al iniciar sesión | Desactivado salvo que se active | Crea o quita una entrada XDG de inicio automático por usuario. Es la preferencia persistente. |
+| Abrir Forclip al iniciar sesión | Desactivado salvo que se active | Crea o quita una entrada XDG de inicio automático por usuario. |
 | Plazo de autocompletado | 1–60 segundos; 5 segundos por defecto | Tiempo de vida del búfer de autocompletado, independiente del modo privacidad. |
 
-El historial y los ajustes de privacidad duran solo durante la sesión y se restablecen al abrir la app de nuevo. El inicio automático se guarda para el usuario actual dentro del directorio XDG de configuración.
+Forclip guarda estos ajustes por usuario en `~/.config/forclip/settings.ini` (modo 0600) y los restaura al reiniciar la app o encender el equipo. El contenido del historial del portapapeles nunca se escribe en disco; solo se persisten las preferencias.
 
 ## 7. Autocompletado de un solo uso
 
@@ -139,9 +139,9 @@ Puede superar los límites por entrada o de memoria bloqueada, usar una imagen n
 
 Confirma que la extensión esté activa, que la app de destino exponga texto editable accesible, que el texto no supere 64 KiB y que GNOME no tenga el atajo asignado a otra acción. La copia puede haber vencido o ya haberse consumido.
 
-### Los ajustes se reinician al abrir la app
+### Los ajustes no se restauran al reiniciar
 
-Es lo esperado para historial, retención, cantidad, privacidad y plazos en esta versión. Solo la preferencia de inicio automático persiste.
+Comprueba que tu usuario pueda escribir en `~/.config/forclip/settings.ini` y que `XDG_CONFIG_HOME` apunte al directorio esperado. El archivo guarda solo preferencias, nunca el contenido del portapapeles.
 
 ### DNF rechaza la instalación
 
@@ -149,7 +149,7 @@ Si hay una versión más nueva instalada, DNF puede considerar el RPM como una d
 
 ## 10. Preguntas frecuentes
 
-**¿Forclip guarda el historial en disco?** No. La app nativa conserva el historial en memoria de sesión. La única preferencia persistente es si Forclip abre al iniciar sesión.
+**¿Forclip guarda el historial en disco?** No. La app nativa conserva el historial en memoria de sesión. Solo se persisten las preferencias del usuario (ajustes y si Forclip abre al iniciar sesión) en el directorio XDG de configuración.
 
 **¿El modo privacidad impide que todas las aplicaciones lean el portapapeles?** No. Pausa la captura de Forclip y vacía el portapapeles actual tras el plazo elegido. Otra aplicación puede leer los datos antes del borrado y componentes del escritorio pueden mantener copias.
 
