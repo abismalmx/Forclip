@@ -1,6 +1,6 @@
 {
   "name": "Forclip — Privacidad del portapapeles",
-  "description": "Captura, borra y restaura el portapapeles de Forclip en GNOME Wayland, ofrece atajos de autocompletado. Creada por Anthony Rios Licea (abismalmx).",
+  "description": "Captura, borra y restaura el portapapeles de Forclip en GNOME Wayland, ofrece atajos de autocompletado. Creada por abismalmx.",
   "uuid": "forclip@abismalmx.github",
   "url": "https://github.com/abismalmx/Forclip",
   "version-name": "1.1.1",

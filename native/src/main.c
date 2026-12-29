@@ -2281,7 +2281,7 @@ static void open_settings_window(ForclipApp *app)
     GtkWidget *group_credit = adw_preferences_group_new();
     GtkWidget *credit_row = adw_action_row_new();
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(credit_row),
-                                  "“Creado por Anthony Rios Licea (abismalmx)”");
+                                  "“Creado por abismalmx”");
     adw_action_row_set_subtitle(ADW_ACTION_ROW(credit_row),
                                 "Forclip · historial temporal del portapapeles");
     adw_action_row_add_prefix(ADW_ACTION_ROW(credit_row),
@@ -2940,7 +2940,7 @@ static void build_main_window(ForclipApp *app)
     GtkWidget *quote = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_add_css_class(quote, "quote-box");
     gtk_widget_set_halign(quote, GTK_ALIGN_START);
-    GtkWidget *quote_label = gtk_label_new("“Creado por Anthony Rios Licea (abismalmx)”");
+    GtkWidget *quote_label = gtk_label_new("“Creado por abismalmx”");
     gtk_label_set_xalign(GTK_LABEL(quote_label), 0.0f);
     gtk_widget_add_css_class(quote_label, "quote-text");
     gtk_box_append(GTK_BOX(quote), quote_label);

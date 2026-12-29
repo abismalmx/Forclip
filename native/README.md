@@ -1,6 +1,6 @@
 # Forclip 1.1.1 — aplicación nativa GTK 4 con libadwaita
 
-**Creada por Anthony Rios Licea (abismalmx).** Aplicación nativa para Fedora Workstation 45 (GNOME 51 / Wayland) que mantiene un historial temporal en memoria de texto e imágenes del portapapeles, con búsqueda de borrado seguro en sus propios búferes, bandeja StatusNotifierItem, ventana de ajustes y empaquetado como RPM firmado.
+**Creada por abismalmx.** Aplicación nativa para Fedora Workstation 45 (GNOME 51 / Wayland) que mantiene un historial temporal en memoria de texto e imágenes del portapapeles, con búsqueda de borrado seguro en sus propios búferes, bandeja StatusNotifierItem, ventana de ajustes y empaquetado como RPM firmado.
 
 ## Instalación
 
@@ -23,7 +23,7 @@ Dependencias de ejecución: `gtk4`, `libadwaita`, `gdk-pixbuf2`, `glib2`, `at-sp
 
 ## Uso
 
-- Abre **Forclip** desde el menú de aplicaciones. La ventana muestra el logotipo, el resumen con chips de elementos y retención, las acciones principales, la lista de entradas y la cita «Creado por Anthony Rios Licea (abismalmx)» al pie.
+- Abre **Forclip** desde el menú de aplicaciones. La ventana muestra el logotipo, el resumen con chips de elementos y retención, las acciones principales, la lista de entradas y la cita «Creado por abismalmx» al pie.
 - Pulsa **Capturar ahora** para volver a leer el portapapeles en cualquier momento.
 - Cada entrada se muestra de más reciente a más antigua con vista previa de texto o miniatura de imagen, su tipo, tamaño y antigüedad.
 - **Restaurar** coloca la entrada de nuevo en el portapapeles. Con la extensión activa funciona incluso en segundo plano; si cierras la ventana, Forclip se oculta y continúa en la bandeja.

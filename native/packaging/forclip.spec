@@ -107,6 +107,7 @@ install -m 0644 COMMERCIAL-LICENSING.es.md %{buildroot}%{_datadir}/licenses/forc
 * Tue Dec 29 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.1-1
 - Guarda los ajustes del usuario en ~/.config/forclip/settings.ini y los
   restaura al reiniciar o encender el equipo; el historial sigue solo en memoria.
+- Simplifica la atribución visible en la interfaz a abismalmx.
 
 * Mon Dec 28 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.0-2
 - Cambia la licencia de las versiones futuras a PolyForm Noncommercial 1.0.0.
@@ -149,13 +150,13 @@ install -m 0644 COMMERCIAL-LICENSING.es.md %{buildroot}%{_datadir}/licenses/forc
   ni opciones redundantes; icono de la barra con el logotipo original.
 * Fri Dec 25 2026 abismalmx - 2.1.0-2
 - Menú de bandeja reordenado: entrada más reciente bajo Modo privacidad,
-  acciones debajo del historial y cita «Creado por Anthony Rios Licea (abismalmx)» al final.
+  acciones debajo del historial y cita «Creado por abismalmx» al final.
 - Tema claro/oscuro automático según el esquema de color del sistema.
 * Fri Dec 25 2026 abismalmx - 2.1.0-1
 - Rediseño visual con libadwaita y logotipo de Forclip.
 - Bandeja StatusNotifierItem con icono en la barra superior y menú de control.
 - Ventana de ajustes con retención en minutos o segundos, máximo de entradas,
   modo privacidad, borrado al bloquear la sesión y créditos.
-- Cita «Creado por Anthony Rios Licea (abismalmx)» en la interfaz y en el menú de bandeja.
+- Cita «Creado por abismalmx» en la interfaz y en el menú de bandeja.
 * Fri Dec 25 2026 abismalmx - 2.0.0-1
 - Paquete RPM inicial de la aplicación nativa GTK 4.

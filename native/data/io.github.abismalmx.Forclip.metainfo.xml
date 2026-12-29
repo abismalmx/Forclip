@@ -6,7 +6,7 @@
   <name>Forclip</name>
   <summary>Historial temporal del portapapeles con memoria segura</summary>
   <developer id="io.github.abismalmx">
-    <name>Anthony Rios Licea (abismalmx)</name>
+    <name>abismalmx</name>
   </developer>
   <url type="homepage">https://github.com/abismalmx/Forclip</url>
   <description>
@@ -78,7 +78,7 @@
           <li>Rediseño visual con libadwaita y el logotipo de Forclip.</li>
           <li>Icono en la barra superior con menú de bandeja que permanece activo al ocultar la ventana.</li>
           <li>Ajustes de retención en minutos o segundos, máximo de entradas, modo privacidad y borrado al bloquear la sesión.</li>
-          <li>Cita «Creado por Anthony Rios Licea (abismalmx)» al pie de la interfaz y en el menú de bandeja.</li>
+          <li>Cita «Creado por abismalmx» al pie de la interfaz y en el menú de bandeja.</li>
         </ul>
       </description>
     </release>
