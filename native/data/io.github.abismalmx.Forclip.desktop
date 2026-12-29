@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Forclip
+GenericName=Historial del portapapeles
+Comment=Historial temporal en memoria de texto e imágenes con borrado seguro
+Exec=forclip
+Icon=io.github.abismalmx.Forclip
+Terminal=false
+Categories=Utility;GTK;
+Keywords=portapapeles;clipboard;historial;history;privacidad;privacy;seguridad;
+StartupNotify=true
+SingleMainWindow=true

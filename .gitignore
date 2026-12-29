@@ -1,0 +1,9 @@
+/dist/*
+!/dist/forclip-1.1.0-1.fc45.x86_64.rpm
+!/dist/SHA256SUMS
+/native/build/
+*.core
+core
+core.*
+*.swp
+*~

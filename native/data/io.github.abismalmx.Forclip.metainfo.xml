@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.abismalmx.Forclip</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Forclip</name>
+  <summary>Historial temporal del portapapeles con memoria segura</summary>
+  <developer id="io.github.abismalmx">
+    <name>abismalmx</name>
+  </developer>
+  <url type="homepage">https://github.com/abismalmx/Forclip</url>
+  <description>
+    <p>Forclip es una aplicación nativa GTK 4 para Fedora Workstation que mantiene un historial temporal en memoria de texto e imágenes del portapapeles.</p>
+    <ul>
+      <li>Guarda texto UTF-8 e imágenes PNG o JPEG en búferes bloqueados con mlock y los sobrescribe con ceros al eliminarlos.</li>
+      <li>No usa red, telemetría, registro en disco ni almacenamiento persistente del contenido.</li>
+      <li>Incluye modo privacidad, límites configurables de retención en minutos o segundos, cantidad máxima de entradas y descarte de contenido marcado como sensible.</li>
+      <li>Permite restaurar cualquier entrada o quitarla individualmente con borrado seguro.</li>
+      <li>Muestra un icono en la barra superior con menú de control que permanece al cerrar la ventana y ofrece ajustes en una ventana propia.</li>
+    </ul>
+  </description>
+  <releases>
+    <release version="1.1.0" date="2026-12-28">
+      <description>
+        <ul>
+          <li>Endurece la seguridad de la bandeja D-Bus: solo GNOME Shell puede usar su menú y acciones.</li>
+          <li>Verifica que el portapapeles enviado a Forclip provenga de la extensión en GNOME Shell.</li>
+          <li>El autocompletado sigue disponible con el modo privacidad activo y caduca según su plazo configurado.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.9" date="2026-12-28">
+      <description>
+        <ul>
+          <li>Cambia el UUID de la extensión de GNOME Shell a forclip@abismalmx.github.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.8" date="2026-12-28">
+      <description>
+        <ul>
+          <li>Corrige la captura en tiempo real del portapapeles en la extensión de GNOME Shell.</li>
+          <li>Autocompletado más fiable: filtra ventanas de GNOME Shell y la vista general, conserva la copia al pegar sin ventana enfocada y explica por qué no pudo leer la selección.</li>
+          <li>Amplía los límites de búsqueda AT-SPI para aplicaciones con árboles profundos.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.7" date="2026-12-28">
+      <description>
+        <ul>
+          <li>Captura en tiempo real del portapapeles en segundo plano mediante la extensión de GNOME Shell.</li>
+          <li>Borrado y restauración del portapapeles en segundo plano en GNOME Wayland.</li>
+          <li>Miniaturas de imágenes en el menú de la bandeja superior.</li>
+          <li>Activación automática de la extensión al iniciar Forclip, con corrección del modo privacidad y del autocompletado.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.6" date="2026-12-25">
+      <description>
+        <ul>
+          <li>Modo privacidad con borrado del portapapeles en segundo plano en GNOME Wayland.</li>
+          <li>Autocompletado de un solo uso con atajos globales, sin usar el portapapeles.</li>
+          <li>Plazos independientes en segundos e inicio automático configurable.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.5" date="2026-12-25">
+      <description>
+        <ul>
+          <li>Dependencia obligatoria de la extensión AppIndicator para la bandeja.</li>
+          <li>Rediseño visual con libadwaita y el logotipo de Forclip.</li>
+          <li>Icono en la barra superior con menú de bandeja que permanece activo al ocultar la ventana.</li>
+          <li>Ajustes de retención en minutos o segundos, máximo de entradas, modo privacidad y borrado al bloquear la sesión.</li>
+          <li>Cita «Creado por abismalmx» al pie de la interfaz y en el menú de bandeja.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <launchable type="desktop-id">io.github.abismalmx.Forclip.desktop</launchable>
+  <provides>
+    <binary>forclip</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+</component>
