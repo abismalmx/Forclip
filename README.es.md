@@ -13,7 +13,7 @@
 **Busca y restaura copias de texto e imágenes de tu sesión actual de GNOME.**<br />
 *Pausa la captura con el modo privacidad y activa la extensión de Shell para captura en segundo plano y autocompletado de un solo uso.*
 
-**Creado por Anthony Rios Licea (abismalmx).**
+**Creado por abismalmx.**
 
 <a href="README.md">English</a> | <strong>Español</strong>
 

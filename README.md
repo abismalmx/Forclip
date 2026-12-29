@@ -13,7 +13,7 @@
 **Search and restore text and image copies from your current GNOME session.**<br />
 *Pause capture with Privacy mode; enable the Shell extension for background capture and one-time text completion.*
 
-**Created by Anthony Rios Licea (abismalmx).**
+**Created by abismalmx.**
 
 <strong>English</strong> | <a href="README.es.md">Español</a>
 
