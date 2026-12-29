@@ -1,22 +1,22 @@
-# Forclip 1.1.1 — aplicación nativa GTK 4 con libadwaita
+# Forclip 1.1.2 — aplicación nativa GTK 4 con libadwaita
 
 **Creada por abismalmx.** Aplicación nativa para Fedora Workstation 45 (GNOME 51 / Wayland) que mantiene un historial temporal en memoria de texto e imágenes del portapapeles, con búsqueda de borrado seguro en sus propios búferes, bandeja StatusNotifierItem, ventana de ajustes y empaquetado como RPM firmado.
 
 ## Instalación
 
-El RPM 1.1.1 se distribuye sin firma. Desde el directorio `dist/`:
+El RPM 1.1.2 se distribuye sin firma. Desde el directorio `dist/`:
 
 ```bash
 sha256sum -c SHA256SUMS
-sudo dnf install ./forclip-1.1.1-1.fc45.x86_64.rpm
+sudo dnf install ./forclip-1.1.2-1.fc45.x86_64.rpm
 ```
 
-Si tienes instalada una versión superior (2.1.0-3), RPM considera 1.1.1 como una versión anterior; usa `sudo dnf install --allow-downgrade ./forclip-1.1.1-1.fc45.x86_64.rpm` o desinstala antes con `sudo dnf remove forclip`. Después de instalar, cierra sesión y vuelve a entrar para que GNOME Shell cargue la extensión corregida, ya que GNOME 51 no recarga el código de una extensión ya cargada.
+Si tienes instalada una versión superior (2.1.0-3), RPM considera 1.1.2 como una versión anterior; usa `sudo dnf install --allow-downgrade ./forclip-1.1.2-1.fc45.x86_64.rpm` o desinstala antes con `sudo dnf remove forclip`. Después de instalar, cierra sesión y vuelve a entrar para que GNOME Shell cargue la extensión corregida, ya que GNOME 51 no recarga el código de una extensión ya cargada.
 
 También se pueden verificar los resúmenes del RPM antes de instalar:
 
 ```bash
-rpm --checksig --nosignature forclip-1.1.1-1.fc45.x86_64.rpm
+rpm --checksig --nosignature forclip-1.1.2-1.fc45.x86_64.rpm
 ```
 
 Dependencias de ejecución: `gtk4`, `libadwaita`, `gdk-pixbuf2`, `glib2`, `at-spi2-core`, `glycin-loaders`, `bubblewrap`, `gnome-shell` (51 o posterior), `gnome-shell-extension-appindicator` y bibliotecas base del sistema. La extensión de GNOME Shell «AppIndicator and KStatusNotifierItem Support» es una dependencia obligatoria que `dnf` instala automáticamente; si no queda habilitada, actívala o cierra sesión y vuelve a entrar. El paquete no incluye scriptlets RPM ni privilegios elevados.

@@ -3,7 +3,7 @@
 %global common_ldflags -pie -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,--as-needed
 
 Name:           forclip
-Version:        1.1.1
+Version:        1.1.2
 Release:        1%{?dist}
 Summary:        Historial temporal de portapapeles con memoria segura
 License:        PolyForm-Noncommercial-1.0.0
@@ -104,6 +104,9 @@ install -m 0644 COMMERCIAL-LICENSING.es.md %{buildroot}%{_datadir}/licenses/forc
 %license %{_datadir}/licenses/forclip/COMMERCIAL-LICENSING.es.md
 
 %changelog
+* Tue Dec 29 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.2-1
+- Publica la versión 1.1.2 con la atribución visible simplificada a abismalmx.
+
 * Tue Dec 29 2026 Anthony Rios Licea <abismalmx.splurge748@8shield.net> - 1.1.1-1
 - Guarda los ajustes del usuario en ~/.config/forclip/settings.ini y los
   restaura al reiniciar o encender el equipo; el historial sigue solo en memoria.

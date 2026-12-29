@@ -20,7 +20,7 @@
 #include "util.h"
 
 #define APP_ID "io.github.abismalmx.Forclip"
-#define APP_VERSION "1.1.1"
+#define APP_VERSION "1.1.2"
 
 #define MAX_TEXT_BYTES (1024u * 1024u)
 #define MAX_IMAGE_BYTES (4u * 1024u * 1024u)

@@ -4,7 +4,7 @@
 
 <h1>Forclip — Clipboard History for GNOME</h1>
 
-[![Version](https://img.shields.io/badge/Version-1.1.1-7353ba)](dist/forclip-1.1.1-1.fc45.x86_64.rpm)
+[![Version](https://img.shields.io/badge/Version-1.1.2-7353ba)](dist/forclip-1.1.2-1.fc45.x86_64.rpm)
 [![Fedora](https://img.shields.io/badge/Fedora-45-51a2da?logo=fedora&logoColor=white)](native/packaging/forclip.spec)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-51%2B-4a86cf?logo=gnome&logoColor=white)](native/shell/forclip@abismalmx.github/metadata.json)
 [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
@@ -68,7 +68,7 @@ The publication folder includes the unsigned Fedora 45 RPM in `dist/`. Verify it
 ```bash
 cd dist
 sha256sum -c SHA256SUMS
-sudo dnf install ./forclip-1.1.1-1.fc45.x86_64.rpm
+sudo dnf install ./forclip-1.1.2-1.fc45.x86_64.rpm
 ```
 
 To build the RPM yourself from the project root on Fedora with Podman:

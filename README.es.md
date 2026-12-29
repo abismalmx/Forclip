@@ -4,7 +4,7 @@
 
 <h1>Forclip — Historial del portapapeles para GNOME</h1>
 
-[![Versión](https://img.shields.io/badge/Versi%C3%B3n-1.1.1-7353ba)](dist/forclip-1.1.1-1.fc45.x86_64.rpm)
+[![Versión](https://img.shields.io/badge/Versi%C3%B3n-1.1.2-7353ba)](dist/forclip-1.1.2-1.fc45.x86_64.rpm)
 [![Fedora](https://img.shields.io/badge/Fedora-45-51a2da?logo=fedora&logoColor=white)](native/packaging/forclip.spec)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-51%2B-4a86cf?logo=gnome&logoColor=white)](native/shell/forclip@abismalmx.github/metadata.json)
 [![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial%201.0.0-2b6cb0)](LICENSE)
@@ -68,7 +68,7 @@ La carpeta de publicación incluye el RPM sin firma para Fedora 45 en `dist/`. V
 ```bash
 cd dist
 sha256sum -c SHA256SUMS
-sudo dnf install ./forclip-1.1.1-1.fc45.x86_64.rpm
+sudo dnf install ./forclip-1.1.2-1.fc45.x86_64.rpm
 ```
 
 Para compilar el RPM desde el código fuente, ejecuta desde la raíz en Fedora con Podman:
